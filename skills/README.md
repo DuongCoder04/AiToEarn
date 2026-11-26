@@ -24,12 +24,12 @@
 | 目录 | 平台 | 类型 | 形态 |
 | --- | --- | --- | --- |
 | `codex-plugin-aitoearn/` | Codex | 插件 | 插件库标准包（.codex-plugin + skills + `.mcp.json`） |
-| `claude-plugin-aitoearn/` | Claude Code | 插件 | 插件标准包（.claude-plugin + skills + MCP 配置模板） |
-| `trae-skill-aitoearn/` | Trae | 技能 | 技能目录 + mcp.json / skill-config.json 模板 |
+| `claude-plugin-aitoearn/` | Claude Code | 插件 | 插件标准包（.claude-plugin + skills + `.mcp.json`） |
+| `trae-skill-aitoearn/` | Trae | 技能 | 技能目录 + mcp.json / skill-config.json |
 | `qwenwork-plugin-aitoearn/` | 千问办公 | 插件 | 插件目录（.qwenwork-plugin + skills）+ 连接器导入 JSON |
 | `qwen-skill-aitoearn/` | 千问（通义千问 App） | 技能 | 技能目录 + 技能清单登记条目 |
 | `dsh-plugin-aitoearn/` | DeepSeek Harness | 插件 | node 插件。鉴权走 aitoearn.cn 的 OAuth，不使用 API Key |
-| `kimi-plugin-aitoearn/` | Kimi Work | 插件 | 插件目录（kimi.plugin.json + skills）+ mcp.json 模板 |
+| `kimi-plugin-aitoearn/` | Kimi Work | 插件 | 插件目录（kimi.plugin.json + skills）+ mcp.json |
 | `doubao-skill-aitoearn/` | 豆包 | 技能 | 技能目录 + 连接器手动配置引导 |
 
 安装后需完全退出并重启对应客户端，新会话发送「列出可用的发布渠道」验证。

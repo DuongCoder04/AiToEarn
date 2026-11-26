@@ -80,3 +80,15 @@ test('every package README prompts the user to authenticate the MCP connection',
   }
   assert.deepEqual(missing, [])
 })
+
+test('Claude package ships a concrete .mcp.json instead of a template', () => {
+  const packageRoot = join(skillsRoot, 'claude-plugin-aitoearn')
+  assert.equal(existsSync(join(packageRoot, '.mcp.json.tpl')), false)
+  const config = JSON.parse(readFileSync(join(packageRoot, '.mcp.json'), 'utf8'))
+  assert.deepEqual(config.mcpServers, {
+    'aitoearn-cn': {
+      type: 'http',
+      url: 'https://aitoearn.cn/api/ai/agent/mcp',
+    },
+  })
+})

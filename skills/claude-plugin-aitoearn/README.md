@@ -8,10 +8,7 @@
 
 ## OAuth MCP 配置
 
-安装时从 `.mcp.json.tpl` 创建 `.mcp.json`：
-
-- 中国版：server `aitoearn-cn`，URL `https://aitoearn.cn/api/ai/agent/mcp`
-- 国际版：server `aitoearn`，URL `https://aitoearn.ai/api/ai/agent/mcp`
+包内已直接提供 `.mcp.json`，Claude Code 会在插件根目录自动加载它，预设中国版 server `aitoearn-cn` 与 `https://aitoearn.cn/api/ai/agent/mcp`。使用国际版时，把 server 名改为 `aitoearn`、URL 改为 `https://aitoearn.ai/api/ai/agent/mcp`。
 
 配置只能保留传输类型和 URL。Claude Code 应在连接时按服务端 discovery 启动 OAuth 授权；不得添加认证请求头、环境变量或本地密钥文件。
 
