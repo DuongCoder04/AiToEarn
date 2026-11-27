@@ -27,7 +27,7 @@ Install the AiToEarn plugin package for Codex from https://github.com/yikart/AiT
 1. 移除当前连接：`codex mcp remove aitoearn-cn`（国际版为 `aitoearn`）；
 2. 按目标版本重新注册并登录：
    - 中国版：`codex mcp add aitoearn-cn --url https://aitoearn.cn/api/ai/agent/mcp`，然后 `codex mcp login aitoearn-cn --oauth-client-registration dcr`（dcr 参数必须保留，原因见上节）；
-   - 国际版：`codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp`，然后 `codex mcp login aitoearn --oauth-client-registration dcr`；
+   - 国际版：`codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp`，然后 `codex mcp login aitoearn`（默认即可，无需 dcr）；
 3. 桌面版用户也可在 设置 → 插件 → MCP 中删除旧 server，按上节重新添加并把连接类型改为「动态客户端注册 (DCR)」后认证；
 4. 以上登录即完成新版本的 OAuth 授权；完全退出并重启 Codex，发送「列出可用的发布渠道」验证。
 
@@ -48,16 +48,16 @@ codex mcp add aitoearn-cn --url https://aitoearn.cn/api/ai/agent/mcp
 codex mcp login aitoearn-cn --oauth-client-registration dcr
 ```
 
-国际版只保留一套连接时执行：
+国际版只保留一套连接时执行（默认登录方式即可，已实测无需 dcr）：
 
 ```bash
 codex mcp add aitoearn --url https://aitoearn.ai/api/ai/agent/mcp
-codex mcp login aitoearn --oauth-client-registration dcr
+codex mcp login aitoearn
 ```
 
 使用 Codex 桌面版时也可以不改命令行，**明确提示用户去 MCP 连接认证**：设置 → 插件 → MCP，找到 `aitoearn-cn`，把连接类型从「自动」改为「动态客户端注册 (DCR)」，再点「进行身份验证」完成浏览器授权。该选择只作用于当次登录，与命令行参数等价。
 
-中国版的 `--oauth-client-registration dcr` 必须保留：Codex 默认的 CIMD 登录方式需要服务端拉取托管在 chatgpt.com 的客户端元数据文档，中国版服务端部署在国内、无法访问该域名，授权页会显示"应用配置错误"；DCR 动态注册由服务端直接签发 client_id，已实测可正常打开授权页。国际版未实测，若不带该参数也能正常打开授权页，可省略。如果 `codex mcp add` 自动弹出的授权页显示"应用配置错误"，忽略该页面，继续执行上面的 dcr 登录命令即可。
+中国版的 `--oauth-client-registration dcr` 必须保留：Codex 默认的 CIMD 登录方式需要服务端拉取托管在 chatgpt.com 的客户端元数据文档，中国版服务端部署在国内、无法访问该域名，授权页会显示"应用配置错误"；DCR 动态注册由服务端直接签发 client_id，已实测可正常打开授权页。国际版已实测（2026-11-27）：默认登录方式即可正常打开授权页并完成授权，无需 dcr 参数。如果 `codex mcp add` 自动弹出的授权页显示"应用配置错误"，忽略该页面，继续执行上面的 dcr 登录命令即可。
 
 登录完成后运行 `codex mcp list`，确认对应 server 显示为 `enabled`。不要同时注册中国版和国际版，也不要追加认证请求头、环境变量或 API Key。
 
